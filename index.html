@@ -42,7 +42,7 @@
     <!-- LIVE CRYPTO STRIP (USD / AED TOGGLE) -->
     <div class="crypto-ribbon" aria-label="Live Cryptocurrency Market Strip">
         <div class="crypto-ribbon-inner">
-            <div class="crypto-coins-row"><div class="coin-chip"><span class="coin-sym">BTC</span><span class="coin-val" id="val-btc">$47,967.95</span><span class="chg-pill chg-dn" id="chg-btc">-1.37%</span></div><div class="coin-chip"><span class="coin-sym">ETH</span><span class="coin-val" id="val-eth">$1,535.10</span><span class="chg-pill chg-dn" id="chg-eth">-1.21%</span></div><div class="coin-chip"><span class="coin-sym">SOL</span><span class="coin-val" id="val-sol">$59.00</span><span class="chg-pill chg-dn" id="chg-sol">-0.30%</span></div><div class="coin-chip"><span class="coin-sym">SUI</span><span class="coin-val" id="val-sui">$0.55</span><span class="chg-pill chg-up" id="chg-sui">+0.50%</span></div><div class="coin-chip"><span class="coin-sym">BNB</span><span class="coin-val" id="val-bnb">$458.20</span><span class="chg-pill chg-dn" id="chg-bnb">-0.26%</span></div></div>
+            <div class="crypto-coins-row"><div class="coin-chip"><span class="coin-sym">BTC</span><span class="coin-val" id="val-btc">$48,082.91</span><span class="chg-pill chg-dn" id="chg-btc">-1.26%</span></div><div class="coin-chip"><span class="coin-sym">ETH</span><span class="coin-val" id="val-eth">$1,539.17</span><span class="chg-pill chg-dn" id="chg-eth">-1.19%</span></div><div class="coin-chip"><span class="coin-sym">SOL</span><span class="coin-val" id="val-sol">$59.22</span><span class="chg-pill chg-dn" id="chg-sol">-0.24%</span></div><div class="coin-chip"><span class="coin-sym">SUI</span><span class="coin-val" id="val-sui">$0.55</span><span class="chg-pill chg-up" id="chg-sui">+0.46%</span></div><div class="coin-chip"><span class="coin-sym">BNB</span><span class="coin-val" id="val-bnb">$458.50</span><span class="chg-pill chg-dn" id="chg-bnb">-0.35%</span></div></div>
             <button type="button" id="curr-toggle-btn" class="curr-toggle" onclick="toggleCurrency()">USD &rarr; AED</button>
         </div>
     </div>
@@ -60,7 +60,7 @@
             <nav class="nav-links" aria-label="Primary Navigation"><a href="/" class="nav-link active">Home</a><a href="/cricket" class="nav-link">Cricket</a><a href="/football" class="nav-link">Football</a><a href="/energy" class="nav-link">3D Oil & Gas</a><a href="/crypto" class="nav-link">Crypto</a><a href="/studios" class="nav-link">Studios</a><a href="/apps" class="nav-link">Play Store Apps</a><a href="/about" class="nav-link">Founder</a><a href="/legal" class="nav-link">UAE Legal</a></nav>
             <div class="nav-actions">
                 <button type="button" class="btn-ghost" onclick="openSearchModal()" aria-label="Search DailyPost365"><i class="fas fa-search" style="color:#39ff14;"></i> <span>Search</span></button>
-                <button type="button" class="btn-ghost" onclick="toggleZenithTheme()" aria-label="Toggle Cyber or Gold theme"><i class="fas fa-adjust"></i> <span id="theme-switch-label">Cyber</span></button>
+                <button type="button" class="btn-ghost" onclick="toggleZenithTheme()" aria-label="Switch Night, Day or Gold theme"><i id="theme-switch-icon" class="fas fa-moon"></i> <span id="theme-switch-label">Night</span></button>
                 <button type="button" class="btn-ghost mobile-menu-toggle" onclick="toggleMobileDrawer()" aria-label="Open menu"><i class="fas fa-bars"></i></button>
             </div>
         </div>
@@ -129,7 +129,7 @@
     <section class="section-block">
         <div class="section-head">
             <div><span class="eyebrow">STRUCTURED PORTAL HUBS</span><h2 class="section-title">Explore All 6 DailyPost365 Divisions</h2></div>
-            <span style="font-size:0.76rem;color:#94a3b8;">Last Verified: <time class="local-build-time" datetime="2026-12-29T20:58:23Z">29 Dec 2026, 20:58 UTC</time></span>
+            <span style="font-size:0.76rem;color:#94a3b8;">Last Verified: <time class="local-build-time" datetime="2026-12-29T21:10:04Z">29 Dec 2026, 21:10 UTC</time></span>
         </div>
         <div class="grid-3">
             <a href="/cricket" class="card card-link">
@@ -167,32 +167,30 @@
 
     <section class="section-block">
         <div class="section-head">
-            <div><span class="eyebrow" style="color:#f59e0b;"><i class="fas fa-cube"></i> INTERACTIVE 3D SHOWCASE</span><h2 class="section-title">Oil &amp; Gas Offshore Process Plant (Live 3D)</h2></div>
-            <a href="/energy" class="btn-ghost">Open Full 3D Engineering Hub &rarr;</a>
+            <div><span class="eyebrow" style="color:#f59e0b;"><i class="fas fa-cube"></i> INTERACTIVE 3D LAB SHOWCASE</span><h2 class="section-title">Explore 3D Oil &amp; Gas, Cricket &amp; Football Labs</h2></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a href="/energy" class="btn-ghost">Oil &amp; Gas 3D &rarr;</a>
+                <a href="/cricket" class="btn-ghost">Cricket 3D &rarr;</a>
+                <a href="/football" class="btn-ghost">Football 3D &rarr;</a>
+            </div>
         </div>
         
-    <div class="plant-3d-shell" id="plant-3d-container">
-        <canvas id="oil-gas-plant-canvas" style="position:absolute;inset:0;width:100%;height:100%;cursor:grab;"></canvas>
+    <div class="plant-3d-shell" id="home-3d-container">
+        <canvas id="home-3d-canvas" style="position:absolute;inset:0;width:100%;height:100%;cursor:grab;"></canvas>
         <div class="plant-hud-top">
-            <div class="plant-hud-controls" role="group" aria-label="3D Oil and Gas Plant Camera Presets">
-                <button type="button" class="plant-preset-btn active" onclick="setPlantView('overview', this)">1. Full Plant</button>
-                <button type="button" class="plant-preset-btn" onclick="setPlantView('towers', this)">2. Distillation &amp; Flare</button>
-                <button type="button" class="plant-preset-btn" onclick="setPlantView('lng', this)">3. Cryogenic LNG Tanks</button>
-                <button type="button" class="plant-preset-btn" onclick="setPlantView('manifold', this)">4. Separators &amp; Pipe Rack</button>
-                <button type="button" class="plant-preset-btn" onclick="setPlantView('helideck', this)">5. Control &amp; Helideck</button>
+            <div class="plant-hud-controls" role="group" aria-label="Homepage Interactive 3D Lab Switcher">
+                <button type="button" class="plant-preset-btn amber-active active" onclick="switchHome3D('oil', this)">1. 3D Oil &amp; Gas Plant</button>
+                <button type="button" class="plant-preset-btn" onclick="switchHome3D('cricket', this)">2. 3D Cricket Strategy</button>
+                <button type="button" class="plant-preset-btn" onclick="switchHome3D('football', this)">3. 3D Football Tactics</button>
             </div>
-            <button type="button" id="plant-spin-btn" class="plant-preset-btn active" onclick="togglePlantSpin()"><i class="fas fa-sync-alt"></i> Auto-Orbit</button>
+            <button type="button" class="plant-preset-btn" onclick="toggleHomeSky(this)"><i class="fas fa-moon"></i> Night</button>
         </div>
         <div class="plant-hud-bottom">
             <div class="plant-info-box">
-                <div id="plant-unit-title" style="color:#f59e0b;font-family:var(--font-display);font-weight:900;font-size:0.9rem;text-transform:uppercase;">Full Offshore FPSO / FLNG Process Deck</div>
-                <div id="plant-unit-desc" style="color:#cbd5e1;font-size:0.78rem;line-height:1.45;margin-top:4px;">Conceptual 3D plant showing 3-phase separators, fractionation towers, overhead color-coded piping (Amber = Crude Oil, Cyan = Gas/LNG, Green = Utility/Cooling), cryogenic LNG spheres, flare stack, control module, and helideck. Drag to orbit 360&deg;.</div>
+                <div id="hm3d-title" style="color:#f59e0b;font-family:var(--font-display);font-weight:900;font-size:0.92rem;text-transform:uppercase;">3D Offshore FPSO / FLNG Facility</div>
+                <div id="hm3d-desc" style="color:#cbd5e1;font-size:0.78rem;line-height:1.45;margin-top:4px;">Switch between Oil &amp; Gas, Cricket, and Football 3D models right here—or open each full interactive lab. Drag to rotate 360&deg;.</div>
             </div>
-            <div style="background:rgba(2,6,14,0.86);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:7px 12px;font-size:0.68rem;color:#cbd5e1;display:flex;gap:10px;flex-wrap:wrap;">
-                <span><span style="color:#f59e0b;">&#x25CF;</span> Crude Oil</span>
-                <span><span style="color:#00d2ff;">&#x25CF;</span> Gas / LNG</span>
-                <span><span style="color:#39ff14;">&#x25CF;</span> Utility / Cooling</span>
-            </div>
+            <a id="hm3d-link" href="/energy" class="btn-primary" style="pointer-events:auto;padding:8px 14px;font-size:0.72rem;">Open All 5 Oil &amp; Gas 3D Units &rarr;</a>
         </div>
     </div>
     
@@ -212,8 +210,8 @@
             </div>
         </div>
         <div style="background:rgba(0,0,0,0.45);border:1px solid rgba(57,255,20,0.28);border-radius:10px;padding:13px 15px;font-family:ui-monospace,monospace;font-size:0.8rem;line-height:1.65;">
-            <div style="color:#39ff14;font-weight:900;margin-bottom:4px;">LIVE DAILY TELEMETRY SNAPSHOT &bull; <time class="local-build-time" datetime="2026-12-29T20:58:23Z">29 Dec 2026, 20:58 UTC</time></div>
-            <div style="color:#fff;">BTC <strong>$47,967.95</strong> (-1.37%) &nbsp;|&nbsp; ETH <strong>$1,535.10</strong> (-1.21%) &nbsp;|&nbsp; SOL <strong>$59.00</strong> (-0.30%)</div>
+            <div style="color:#39ff14;font-weight:900;margin-bottom:4px;">LIVE DAILY TELEMETRY SNAPSHOT &bull; <time class="local-build-time" datetime="2026-12-29T21:10:04Z">29 Dec 2026, 21:10 UTC</time></div>
+            <div style="color:#fff;">BTC <strong>$48,082.91</strong> (-1.26%) &nbsp;|&nbsp; ETH <strong>$1,539.17</strong> (-1.19%) &nbsp;|&nbsp; SOL <strong>$59.22</strong> (-0.24%)</div>
             <div style="margin-top:4px;"><span style="color:#ff4757;font-weight:900;">F&amp;G Index: 12/100 (Extreme Fear)</span> &nbsp;&bull;&nbsp; <span style="color:#94a3b8;font-size:0.72rem;">Sentiment data by <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Alternative.me</a></span></div>
             <div style="color:#94a3b8;font-size:0.72rem;margin-top:5px;">Educational only &mdash; Not Financial Advice (UAE VARA/SCA Aligned) | DYOR</div>
         </div>
@@ -286,9 +284,10 @@
         <i class="fas fa-robot"></i><span>DP365 AI</span>
     </a>
 
-    <script>window.__DP365_CRYPTO_SEED__ = {"btc": {"symbol": "BTC", "name": "Bitcoin", "usd": 47967.95, "change_24h": -1.366, "aed": 176162.3, "usd_fmt": "$47,967.95", "chg_fmt": "-1.37%", "chg_cls": "chg-dn"}, "eth": {"symbol": "ETH", "name": "Ethereum", "usd": 1535.1, "change_24h": -1.205, "aed": 5637.65, "usd_fmt": "$1,535.10", "chg_fmt": "-1.21%", "chg_cls": "chg-dn"}, "sol": {"symbol": "SOL", "name": "Solana", "usd": 59.0, "change_24h": -0.304, "aed": 216.68, "usd_fmt": "$59.00", "chg_fmt": "-0.30%", "chg_cls": "chg-dn"}, "sui": {"symbol": "SUI", "name": "Sui", "usd": 0.5459, "change_24h": 0.497, "aed": 2.0, "usd_fmt": "$0.55", "chg_fmt": "+0.50%", "chg_cls": "chg-up"}, "bnb": {"symbol": "BNB", "name": "BNB", "usd": 458.2, "change_24h": -0.261, "aed": 1682.74, "usd_fmt": "$458.20", "chg_fmt": "-0.26%", "chg_cls": "chg-dn"}};</script>
+    <script>window.__DP365_CRYPTO_SEED__ = {"btc": {"symbol": "BTC", "name": "Bitcoin", "usd": 48082.91, "change_24h": -1.261, "aed": 176584.49, "usd_fmt": "$48,082.91", "chg_fmt": "-1.26%", "chg_cls": "chg-dn"}, "eth": {"symbol": "ETH", "name": "Ethereum", "usd": 1539.17, "change_24h": -1.188, "aed": 5652.6, "usd_fmt": "$1,539.17", "chg_fmt": "-1.19%", "chg_cls": "chg-dn"}, "sol": {"symbol": "SOL", "name": "Solana", "usd": 59.22, "change_24h": -0.236, "aed": 217.49, "usd_fmt": "$59.22", "chg_fmt": "-0.24%", "chg_cls": "chg-dn"}, "sui": {"symbol": "SUI", "name": "Sui", "usd": 0.5478, "change_24h": 0.458, "aed": 2.01, "usd_fmt": "$0.55", "chg_fmt": "+0.46%", "chg_cls": "chg-up"}, "bnb": {"symbol": "BNB", "name": "BNB", "usd": 458.5, "change_24h": -0.348, "aed": 1683.84, "usd_fmt": "$458.50", "chg_fmt": "-0.35%", "chg_cls": "chg-dn"}};</script>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="/assets/dp365_3d.js" defer></script>
     <script src="/assets/dp365.js" defer></script>
 </body>
 </html>

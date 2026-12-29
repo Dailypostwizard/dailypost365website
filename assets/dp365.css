@@ -32,6 +32,58 @@ html.zenith-gold {
     --bg-root: #070501;
 }
 
+/* CRISP DAYLIGHT MODE (HIGH CONTRAST, LUSH EMERALD & OCEAN BLUE) */
+html.zenith-day {
+    color-scheme: light;
+    --bg-root: #f0f6f4;
+    --bg-surface: rgba(255, 255, 255, 0.94);
+    --bg-elevated: #ffffff;
+    --border-subtle: rgba(15, 23, 42, 0.12);
+    --border-strong: rgba(5, 150, 105, 0.45);
+    --accent-primary: #059669;
+    --accent-lime: #15803d;
+    --accent-cyan: #0284c7;
+    --accent-amber: #d97706;
+    --accent-purple: #7c3aed;
+    --accent-red: #dc2626;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+}
+
+html.zenith-day body {
+    background: radial-gradient(ellipse 90% 45% at 50% -8%, rgba(16, 185, 129, 0.16), transparent 65%),
+                linear-gradient(180deg, #e8f5ee 0%, #f4f8fb 45%, #edf4f7 100%);
+    color: var(--text-primary);
+}
+html.zenith-day .site-nav { background: rgba(255, 255, 255, 0.94); border-bottom-color: rgba(15,23,42,0.1); }
+html.zenith-day .crypto-ribbon { background: #ecfdf5; border-bottom-color: rgba(5,150,105,0.2); }
+html.zenith-day .brand-name, html.zenith-day .section-title, html.zenith-day .coin-sym, html.zenith-day .sb-team-names { color: #0f172a; }
+html.zenith-day .nav-link { color: #334155; }
+html.zenith-day .nav-link:hover { background: rgba(5,150,105,0.1); color: #0f172a; }
+html.zenith-day .nav-link.active { background: rgba(5,150,105,0.14); color: #047857; border-color: rgba(5,150,105,0.4); }
+html.zenith-day .btn-ghost { background: rgba(15,23,42,0.05); border-color: rgba(15,23,42,0.18); color: #0f172a; }
+html.zenith-day .btn-ghost:hover { background: rgba(5,150,105,0.12); border-color: #059669; }
+html.zenith-day .scoreboard-box { background: #ffffff; border-color: rgba(15,23,42,0.12); box-shadow: 0 8px 26px rgba(15,23,42,0.06); }
+html.zenith-day .sb-match-card { background: #f8fafc; border-color: rgba(15,23,42,0.1); }
+html.zenith-day .card { box-shadow: 0 8px 24px rgba(15,23,42,0.06); }
+html.zenith-day .tab-btn { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
+html.zenith-day .tab-btn.active { background: #059669; color: #ffffff; border-color: #059669; }
+html.zenith-day .sub-pill-btn { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
+html.zenith-day .sub-pill-btn.active { background: #dcfce7; border-color: #16a34a; color: #166534; }
+html.zenith-day .risk-banner { background: #fffbeb; border-color: #f59e0b; color: #78350f; }
+html.zenith-day .site-footer { background: #0f172a; color: #e2e8f0; }
+html.zenith-day .footer-links a { color: #cbd5e1; }
+html.zenith-day .mobile-drawer { background: rgba(255,255,255,0.98); }
+html.zenith-day .modal-panel { background: #ffffff; color: #0f172a; }
+html.zenith-day .search-result-row { color: #0f172a; border-bottom-color: rgba(15,23,42,0.08); }
+html.zenith-day .yt-card-footer { background: #f8fafc; border-top-color: rgba(15,23,42,0.08); }
+html.zenith-day .yt-ext-link, html.zenith-day .yt-share-btn { color: #1e293b; border-color: rgba(15,23,42,0.18); }
+html.zenith-day .data-table td { color: #1e293b; border-bottom-color: rgba(15,23,42,0.08); }
+html.zenith-day .chg-up { background: #dcfce7; color: #15803d; }
+html.zenith-day .chg-dn { background: #fee2e2; color: #b91c1c; }
+html.zenith-day #vortex-canvas { opacity: 0.14; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; color-scheme: dark; }
 
@@ -337,34 +389,46 @@ code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 4px;
 }
 .yt-share-btn:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
 
-/* INTERACTIVE 3D OIL & GAS PROCESS PLANT */
+/* INTERACTIVE 3D LAB STAGES (OIL & GAS, CRICKET STADIUM, FOOTBALL PITCH) */
 .plant-3d-shell {
-    position: relative; width: 100%; height: 480px; border-radius: var(--radius-lg);
-    overflow: hidden; border: 1px solid rgba(245, 158, 11, 0.45);
-    background: radial-gradient(circle at 50% 30%, #0b1829 0%, #02060e 100%);
-    box-shadow: 0 22px 50px rgba(0,0,0,0.72);
+    position: relative; width: 100%; height: 520px; border-radius: var(--radius-lg);
+    overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.42);
+    background: linear-gradient(180deg, #06182c 0%, #020814 100%);
+    box-shadow: 0 22px 50px rgba(0,0,0,0.55);
 }
-@media (max-width: 768px) { .plant-3d-shell { height: 390px; } }
+.plant-3d-shell.turf-stage {
+    border-color: rgba(34, 197, 94, 0.55);
+    background: linear-gradient(180deg, #052e16 0%, #02130b 100%);
+}
+.plant-3d-shell.sky-day {
+    background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 52%, #0c4a6e 100%);
+}
+.plant-3d-shell.sky-sunset {
+    background: linear-gradient(180deg, #1e1b4b 0%, #c2410c 46%, #f59e0b 68%, #0c1f38 100%);
+}
+@media (max-width: 768px) { .plant-3d-shell { height: 430px; } }
 .plant-hud-top {
-    position: absolute; top: 14px; left: 16px; right: 16px; z-index: 12;
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; pointer-events: none;
+    position: absolute; top: 12px; left: 14px; right: 14px; z-index: 12;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none;
 }
 .plant-hud-controls { display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
 .plant-preset-btn {
-    background: rgba(2, 6, 14, 0.84); border: 1px solid rgba(56, 189, 248, 0.42);
-    color: #e2e8f0; font-size: 0.66rem; font-weight: 800; padding: 6px 10px;
-    border-radius: 6px; cursor: pointer; font-family: var(--font-display);
-    text-transform: uppercase; letter-spacing: 0.05em; pointer-events: auto;
+    background: rgba(2, 6, 14, 0.84); border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #f8fafc; font-size: 0.68rem; font-weight: 800; padding: 6px 11px;
+    border-radius: 7px; cursor: pointer; font-family: var(--font-display);
+    text-transform: uppercase; letter-spacing: 0.04em; pointer-events: auto;
+    backdrop-filter: blur(8px); transition: 0.18s;
 }
-.plant-preset-btn.active, .plant-preset-btn:hover { background: rgba(245,158,11,0.22); border-color: #f59e0b; color: #fde68a; }
+.plant-preset-btn.active, .plant-preset-btn:hover { background: rgba(16, 185, 129, 0.28); border-color: #34d399; color: #ffffff; box-shadow: 0 0 12px rgba(16,185,129,0.3); }
+.plant-preset-btn.amber-active.active { background: rgba(245,158,11,0.28); border-color: #f59e0b; color: #fef3c7; }
 .plant-hud-bottom {
-    position: absolute; bottom: 14px; left: 16px; right: 16px; z-index: 12;
+    position: absolute; bottom: 12px; left: 14px; right: 14px; z-index: 12;
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; pointer-events: none;
 }
 .plant-info-box {
-    background: rgba(2, 6, 14, 0.88); border: 1px solid rgba(255,255,255,0.14);
-    backdrop-filter: blur(10px); border-radius: 10px; padding: 11px 14px;
-    max-width: 540px; pointer-events: auto;
+    background: rgba(2, 6, 14, 0.88); border: 1px solid rgba(255,255,255,0.16);
+    backdrop-filter: blur(10px); border-radius: 10px; padding: 11px 15px;
+    max-width: 560px; pointer-events: auto; color: #e2e8f0;
 }
 
 /* PLAY STORE BUTTONS & RISK CALLOUTS */
