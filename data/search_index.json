@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29T20:40:50Z",
+  "updated_utc": "2026-12-29T20:58:23Z",
   "items": [
     {
       "title": "Cricket Match Center & Live Scoreboard",
@@ -18,6 +18,12 @@
       "category": "3D Engineering",
       "href": "/energy",
       "tags": "oil gas 3d plant fpso flng refinery flare lng"
+    },
+    {
+      "title": "DailyPost365Telemetry on X (@DailyPostW92945) \u2014 Daily Crypto Briefings & Fear & Greed",
+      "category": "X \u2022 Crypto Telemetry",
+      "href": "/crypto",
+      "tags": "x twitter dailypostw92945 fear greed btc eth sol wrap"
     },
     {
       "title": "Crypto Education Terminal (USD / AED + TradingView)",
