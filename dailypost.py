@@ -64,11 +64,15 @@ TOKEN = load_github_token()
 CRICAPI_KEY = os.environ.get("CRICAPI_KEY", "").strip()
 FOOTBALL_DATA_API_KEY = os.environ.get("FOOTBALL_DATA_API_KEY", "").strip()
 COINGECKO_DEMO_API_KEY = os.environ.get("COINGECKO_DEMO_API_KEY", "").strip()
+YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 ENABLE_BBC_NON_COMMERCIAL_RSS = os.environ.get("ENABLE_BBC_NON_COMMERCIAL_RSS", "true").lower() == "true"
 
 REPO_NAME = "Dailypostwizard/dailypost365website"
 SITE_URL = "https://dailypost365.com"
-ENGINE_VERSION = "V112.0-MULTIPAGE-UAE-COMPLIANT"
+X_PROFILE_URL = "https://x.com/DailyPostW92945"
+X_HANDLE = "@DailyPostW92945"
+X_ACCOUNT_NAME = "DailyPost365Telemetry"
+ENGINE_VERSION = "V112.1-MULTIPAGE-X-TELEMETRY-UAE"
 BUILD_UTC = datetime.now(timezone.utc)
 BUILD_ISO = BUILD_UTC.strftime("%Y-%m-%dT%H:%M:%SZ")
 BUILD_HUMAN_UTC = BUILD_UTC.strftime("%d %b %Y, %H:%M UTC")
@@ -152,6 +156,95 @@ def fetch_crypto_seed():
         v["chg_fmt"] = f"{sign}{v['change_24h']:.2f}%"
         v["chg_cls"] = "chg-up" if v["change_24h"] >= 0 else "chg-dn"
     return data
+
+
+def fetch_fear_and_greed():
+    """Official Free Alternative.me Crypto Fear & Greed Index API (0 key, commercial-allowed with attribution)."""
+    fallback = {"value": None, "classification": "Live Sentiment Syncing", "updated": BUILD_HUMAN_UTC}
+    try:
+        res = requests.get("https://api.alternative.me/fng/?limit=1", timeout=6)
+        if res.status_code == 200:
+            items = res.json().get("data", [])
+            if items:
+                val = int(items[0].get("value", 50))
+                cls = str(items[0].get("value_classification", "Neutral")).strip()
+                return {"value": val, "classification": cls, "updated": BUILD_HUMAN_UTC}
+    except Exception:
+        pass
+    return fallback
+
+
+def load_x_feed(base_dir):
+    """Load zero-cost local X briefing feed (data/x_feed.json) — avoids X's $100+/mo paid Read API."""
+    fp = os.path.join(base_dir, "data", "x_feed.json")
+    default_feed = {
+        "account_name": X_ACCOUNT_NAME,
+        "handle": X_HANDLE,
+        "profile_url": X_PROFILE_URL,
+        "posts": [],
+    }
+    if not os.path.exists(fp):
+        return default_feed
+    try:
+        with open(fp, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            if isinstance(data, dict):
+                return data
+    except Exception:
+        pass
+    return default_feed
+
+
+def render_x_telemetry_widget(crypto_seed, fng, x_feed):
+    """Render live DailyPost365Telemetry X Daily Crypto Briefing Card (0 X API fees, 100% UAE VARA compliant)."""
+    btc, eth, sol = crypto_seed["btc"], crypto_seed["eth"], crypto_seed["sol"]
+    fng_val = fng.get("value")
+    fng_cls = html_lib.escape(str(fng.get("classification", "Sentiment")))
+    if fng_val is None:
+        fng_badge = '<span style="color:#94a3b8;font-weight:800;">Fear &amp; Greed: Syncing on live build</span>'
+    else:
+        fng_col = "#ff4757" if fng_val <= 25 else ("#f59e0b" if fng_val <= 45 else ("#38bdf8" if fng_val <= 55 else "#39ff14"))
+        fng_badge = f'<span style="color:{fng_col};font-weight:900;">F&amp;G Index: {fng_val}/100 ({fng_cls})</span>'
+
+    posts_html = ""
+    for p in (x_feed.get("posts") or [])[:3]:
+        lbl = html_lib.escape(str(p.get("label", "DAILY BRIEFING")))
+        dt = html_lib.escape(str(p.get("date", "")))
+        sm = html_lib.escape(str(p.get("summary", "")))
+        purl = sanitizer.safe_url(p.get("url") or X_PROFILE_URL, X_PROFILE_URL)
+        tags = " ".join(f'<span style="color:#38bdf8;font-weight:700;">{html_lib.escape(str(t))}</span>' for t in (p.get("tags") or [])[:5])
+        posts_html += (
+            f'<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:14px;margin-top:12px;">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">'
+            f'<span style="color:#facc15;font-family:var(--font-display);font-size:0.7rem;font-weight:900;letter-spacing:0.1em;">{lbl}</span>'
+            f'<span style="color:#94a3b8;font-size:0.7rem;">{dt}</span></div>'
+            f'<p style="color:#e2e8f0;font-size:0.84rem;margin:0 0 8px 0;line-height:1.5;">{sm}</p>'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:0.74rem;">'
+            f'<div>{tags}</div>'
+            f'<a href="{purl}" target="_blank" rel="noopener noreferrer" style="color:#39ff14;font-weight:800;text-decoration:none;">View &amp; Reply on X &rarr;</a></div></div>'
+        )
+
+    return f"""
+    <div class="card" style="border:1px solid rgba(56,189,248,0.45);background:linear-gradient(145deg,rgba(8,16,32,0.94),rgba(4,9,18,0.96));">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+            <div>
+                <span class="eyebrow" style="color:#38bdf8;"><i class="fab fa-twitter"></i> DAILY X CRYPTO TELEMETRY FEED</span>
+                <h3 style="margin:0;font-size:1.25rem;color:#fff;">DailyPost365Telemetry <span style="color:#94a3b8;font-weight:600;font-size:0.9rem;">({X_HANDLE})</span></h3>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a href="{X_PROFILE_URL}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding:8px 14px;font-size:0.74rem;"><i class="fas fa-external-link-alt"></i> Follow {X_HANDLE} on X</a>
+                <a href="https://www.youtube.com/@DailyPost365Telemetry" target="_blank" rel="noopener noreferrer" class="btn-ghost"><i class="fab fa-youtube" style="color:#ef4444;"></i> @DailyPost365Telemetry</a>
+            </div>
+        </div>
+        <div style="background:rgba(0,0,0,0.45);border:1px solid rgba(57,255,20,0.28);border-radius:10px;padding:13px 15px;font-family:ui-monospace,monospace;font-size:0.8rem;line-height:1.65;">
+            <div style="color:#39ff14;font-weight:900;margin-bottom:4px;">LIVE DAILY TELEMETRY SNAPSHOT &bull; <time class="local-build-time" datetime="{BUILD_ISO}">{BUILD_HUMAN_UTC}</time></div>
+            <div style="color:#fff;">BTC <strong>{btc["usd_fmt"]}</strong> ({btc["chg_fmt"]}) &nbsp;|&nbsp; ETH <strong>{eth["usd_fmt"]}</strong> ({eth["chg_fmt"]}) &nbsp;|&nbsp; SOL <strong>{sol["usd_fmt"]}</strong> ({sol["chg_fmt"]})</div>
+            <div style="margin-top:4px;">{fng_badge} &nbsp;&bull;&nbsp; <span style="color:#94a3b8;font-size:0.72rem;">Sentiment data by <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Alternative.me</a></span></div>
+            <div style="color:#94a3b8;font-size:0.72rem;margin-top:5px;">Educational only &mdash; Not Financial Advice (UAE VARA/SCA Aligned) | DYOR</div>
+        </div>
+        {posts_html}
+    </div>
+    """
 
 
 # ========================================
@@ -439,8 +532,31 @@ def render_yt_card(vid, title, aspect_pct="177.77", accent="#39ff14", badge="", 
     )
 
 
-def get_video_catalog():
-    return {
+def load_extra_featured_videos(base_dir, catalog):
+    """Merge curated most-viewed videos from data/featured_videos.json (0 GB Vercel bandwidth via youtube-nocookie.com)."""
+    fp = os.path.join(base_dir, "data", "featured_videos.json")
+    if not os.path.exists(fp):
+        return catalog
+    try:
+        with open(fp, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        for item in raw.get("most_viewed_highlights", []):
+            cat = str(item.get("category", "")).lower().strip()
+            vid = str(item.get("id", "")).strip()
+            title = str(item.get("title", "")).strip()
+            badge = str(item.get("badge", "TOP VIEWED")).strip()
+            is_short = bool(item.get("is_short", True))
+            if cat in catalog and vid and title:
+                existing_ids = {x[0] for x in catalog[cat]}
+                if vid not in existing_ids:
+                    catalog[cat].insert(0, (vid, title, badge, is_short))
+    except Exception:
+        pass
+    return catalog
+
+
+def get_video_catalog(base_dir=None):
+    catalog = {
         "cricket": [
             ("m1wh61YMfM0", "Virat Kohli's Masterplan for the 2027 ODI World Cup", "CRICKET", True),
             ("wMfrR5AXiBw", "Afghanistan Clinch Series! Rashid Khan Ice Cold Winning Strike", "CRICKET", True),
@@ -487,6 +603,9 @@ def get_video_catalog():
             ("0n-25fxonkU", "No white flags Only ashes — Sasha Vane VALKYRIE Official Video", "MUSIC VIDEO", True),
         ],
     }
+    if base_dir:
+        return load_extra_featured_videos(base_dir, catalog)
+    return catalog
 
 
 def play_store_cta(url, app_name, accent="#39ff14"):
@@ -687,13 +806,15 @@ def render_page(slug, route_path, title, description, og_image, body_html, json_
                 <a href="/legal">UAE Legal &amp; Privacy</a>
             </div>
             <div class="footer-socials">
-                <a href="https://www.youtube.com/@dailypost365cricketfootball" target="_blank" rel="noopener noreferrer" aria-label="Sports YouTube"><i class="fab fa-youtube"></i></a>
-                <a href="https://www.youtube.com/@oilandgasDailyPost365" target="_blank" rel="noopener noreferrer" aria-label="Oil and Gas YouTube"><i class="fas fa-industry"></i></a>
-                <a href="https://www.youtube.com/@dailyposteducationalnews" target="_blank" rel="noopener noreferrer" aria-label="Crypto Education YouTube"><i class="fas fa-chart-line"></i></a>
-                <a href="https://www.youtube.com/@DailyPost365Studios" target="_blank" rel="noopener noreferrer" aria-label="DailyPost365 Studios YouTube"><i class="fas fa-film"></i></a>
-                <a href="https://www.tiktok.com/@dailypost0365" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-                <a href="https://www.instagram.com/dailypost365cricketfootball/reels/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.linkedin.com/in/sumesh-mullath-prince2%C2%AE-9b163644/" target="_blank" rel="noopener noreferrer" aria-label="Founder Sumesh Mullath LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="{X_PROFILE_URL}" target="_blank" rel="noopener noreferrer" aria-label="DailyPost365Telemetry on X ({X_HANDLE})" title="X: DailyPost365Telemetry ({X_HANDLE})"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.youtube.com/@DailyPost365Telemetry" target="_blank" rel="noopener noreferrer" aria-label="DailyPost365Telemetry YouTube" title="YouTube: @DailyPost365Telemetry"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.youtube.com/@dailypost365cricketfootball" target="_blank" rel="noopener noreferrer" aria-label="Sports YouTube" title="YouTube: @dailypost365cricketfootball"><i class="fas fa-futbol"></i></a>
+                <a href="https://www.youtube.com/@oilandgasDailyPost365" target="_blank" rel="noopener noreferrer" aria-label="Oil and Gas YouTube" title="YouTube: @oilandgasDailyPost365"><i class="fas fa-industry"></i></a>
+                <a href="https://www.youtube.com/@dailyposteducationalnews" target="_blank" rel="noopener noreferrer" aria-label="Crypto Education YouTube" title="YouTube: @dailyposteducationalnews"><i class="fas fa-chart-line"></i></a>
+                <a href="https://www.youtube.com/@DailyPost365Studios" target="_blank" rel="noopener noreferrer" aria-label="DailyPost365 Studios YouTube" title="YouTube: @DailyPost365Studios"><i class="fas fa-film"></i></a>
+                <a href="https://www.tiktok.com/@dailypost0365" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok: @dailypost0365"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/dailypost365cricketfootball/reels/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/sumesh-mullath-prince2%C2%AE-9b163644/" target="_blank" rel="noopener noreferrer" aria-label="Founder Sumesh Mullath LinkedIn" title="Founder: Sumesh Mullath"><i class="fab fa-linkedin"></i></a>
             </div>
             <div class="legal-shield">
                 &copy; 2026 <strong>DailyPost365</strong> &mdash; Founded &amp; Built Independently by <strong>Sumesh Mullath</strong>. 100% original copyright-free visuals &amp; official free-tier APIs (CricketData.org, Football-Data.org, CoinGecko, TradingView).
@@ -724,14 +845,18 @@ def render_page(slug, route_path, title, description, og_image, body_html, json_
 # ========================================
 def generate_all_pages():
     print(f"[START] {ENGINE_VERSION} Multi-Page Build ({BUILD_HUMAN_UTC})...")
+    base_dir = os.path.dirname(os.path.abspath(__file__))
     crypto_seed = fetch_crypto_seed()
+    fng_data = fetch_fear_and_greed()
+    x_feed = load_x_feed(base_dir)
+    x_telemetry_html = render_x_telemetry_widget(crypto_seed, fng_data, x_feed)
     fb_matches = fetch_football_data()
     fb_tables = fetch_football_tables()
     fb_news = fetch_bbc_rss("https://feeds.bbci.co.uk/sport/football/rss.xml", "Football")
     cr_live, cr_results, cr_fixtures, cr_seed, cr_matches = fetch_cricket_data()
     cr_news = fetch_bbc_rss("https://feeds.bbci.co.uk/sport/cricket/rss.xml", "Cricket")
     cr_tables = build_cricket_tables_html()
-    videos = get_video_catalog()
+    videos = get_video_catalog(base_dir)
 
     ticker_html = "".join(
         f'<span class="ct-entry">{"<span class=ct-livepip>&#x25CF; LIVE</span>" if e["live"] else ("<span class=ct-endpip>&#x2713; RESULT</span>" if e["ended"] else "")}'
@@ -762,6 +887,8 @@ def generate_all_pages():
         "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/assets/favicon.svg"},
         "founder": {"@id": f"{SITE_URL}/#founder"},
         "sameAs": [
+            X_PROFILE_URL,
+            "https://www.youtube.com/@DailyPost365Telemetry",
             "https://www.youtube.com/@dailypost365cricketfootball", "https://www.youtube.com/@oilandgasDailyPost365",
             "https://www.youtube.com/@dailyposteducationalnews", "https://www.youtube.com/@DailyPost365Studios",
             "https://www.tiktok.com/@dailypost0365", "https://www.instagram.com/dailypost365cricketfootball/reels/",
@@ -864,6 +991,10 @@ def generate_all_pages():
             <a href="/energy" class="btn-ghost">Open Full 3D Engineering Hub &rarr;</a>
         </div>
         {render_oil_gas_plant_widget()}
+    </section>
+
+    <section class="section-block">
+        {x_telemetry_html}
     </section>
 
     <section class="section-block">
@@ -1016,6 +1147,9 @@ def generate_all_pages():
         </div>
         <a href="https://www.youtube.com/@dailyposteducationalnews" target="_blank" rel="noopener noreferrer" class="btn-ghost"><i class="fab fa-youtube" style="color:#ef4444;"></i> @dailyposteducationalnews</a>
     </section>
+    <section class="section-block" style="margin-top:0;margin-bottom:28px;">
+        {x_telemetry_html}
+    </section>
     <div class="card" style="padding:6px;margin-bottom:36px;">
         <div style="position:relative;width:100%;aspect-ratio:16/9;min-height:380px;border-radius:10px;overflow:hidden;">
             <div id="whale-master-terminal" style="width:100%;height:100%;"></div>
@@ -1151,7 +1285,6 @@ def generate_all_pages():
         ("legal", "/legal", "legal/index.html", "UAE Legal Disclaimers, Copyright Safe-Harbor & PDPL Privacy Policy | DailyPost365", "Full UAE legal compliance notice (Media Law 55/2023, Copyright Law 38/2021, PDPL 45/2021, Cybercrimes Law 34/2021, VARA/SCA risk warnings) and official API attributions.", f"{SITE_URL}/assets/webp/btc.webp", legal_body, {"@context": "https://schema.org", "@graph": [org_node, breadcrumb_ld("UAE Legal & Privacy", "/legal")]}, False, False),
     ]
 
-    base_dir = os.path.dirname(os.path.abspath(__file__))
     generated_files = {}
 
     for slug, route_path, rel_file, title, desc, og_img, body, ld, inc_three, inc_tv in pages_spec:
@@ -1205,6 +1338,7 @@ def generate_all_pages():
         {"title": "Cricket Match Center & Live Scoreboard", "category": "Hub • Cricket", "href": "/cricket", "tags": "cricket scores icc rankings ipl"},
         {"title": "Football Match Center (UCL, Premier League, La Liga)", "category": "Hub • Football", "href": "/football", "tags": "football soccer standings tables"},
         {"title": "Interactive 3D Oil & Gas Offshore Process Plant", "category": "3D Engineering", "href": "/energy", "tags": "oil gas 3d plant fpso flng refinery flare lng"},
+        {"title": "DailyPost365Telemetry on X (@DailyPostW92945) — Daily Crypto Briefings & Fear & Greed", "category": "X • Crypto Telemetry", "href": "/crypto", "tags": "x twitter dailypostw92945 fear greed btc eth sol wrap"},
         {"title": "Crypto Education Terminal (USD / AED + TradingView)", "category": "Hub • Crypto", "href": "/crypto", "tags": "bitcoin btc eth sol sui bnb aed vara"},
         {"title": "DailyPost365 Studios (8K AI Cinema & Music Albums)", "category": "Hub • Studios", "href": "/studios", "tags": "8k cinema sasha vane music movies"},
         {"title": "Cricket Strategy & Field-Setting App (Google Play — Launching Soon)", "category": "Apps • Play Store", "href": "/apps", "tags": "bowler field setting strategy android play store"},
@@ -1308,7 +1442,7 @@ if __name__ == "__main__":
 
             if not skip_ci_deploy:
                 all_to_sync = dict(generated_files)
-                for static_rel in ["assets/dp365.css", "assets/dp365.js", "assets/favicon.svg", "manifest.json", "vercel.json", ".vercelignore", "robots.txt"]:
+                for static_rel in ["assets/dp365.css", "assets/dp365.js", "assets/favicon.svg", "manifest.json", "vercel.json", ".vercelignore", "robots.txt", "data/x_feed.json", "data/featured_videos.json"]:
                     fp = os.path.join(base_dir, *static_rel.split("/"))
                     if os.path.exists(fp):
                         with open(fp, "r", encoding="utf-8") as sf:
@@ -1319,6 +1453,6 @@ if __name__ == "__main__":
                     "V112.0 World-Class 9-Page Architecture: Zero Tailwind CDN, Official Free APIs, UAE Legal Hub, 3D Oil & Gas Plant & Play Store Roadmap",
                 )
         except Exception as e:
-            print(f"[WARN] Remote GitHub sync skipped/failed: {e}")
+            print(f"[WARN] Remote GitHub sync skipped/failed: {type(e).__name__}: {getattr(e, 'status', '')}")
 
     print("[DONE] DailyPost365 V112.0 9-page static architecture complete.")
