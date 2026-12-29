@@ -1,0 +1,17 @@
+{
+  "name": "DailyPost365",
+  "short_name": "DP365",
+  "description": "Independent Sports Scoreboards (Cricket & Football), Interactive 3D Oil & Gas Plant Education, Crypto Literacy, 8K AI Studios & Upcoming Cricket Strategy App — Founded by Sumesh Mullath.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#010409",
+  "theme_color": "#010409",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

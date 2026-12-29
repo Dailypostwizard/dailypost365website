@@ -45,3 +45,6 @@ status
 joule_cache.json
 .env
 .env.*
+*authenticator*/
+*recovery-codes*
+*token*.txt

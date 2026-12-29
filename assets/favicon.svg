@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="dpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="36" fill="url(#dpGrad)"/>
+  <rect x="8" y="8" width="176" height="176" rx="30" fill="none" stroke="#39ff14" stroke-width="5" stroke-opacity="0.8"/>
+  <text x="96" y="106" text-anchor="middle" fill="#ffffff" font-family="Arial Black,Segoe UI,sans-serif" font-weight="900" font-size="68" letter-spacing="-3">DP</text>
+  <text x="96" y="148" text-anchor="middle" fill="#39ff14" font-family="Arial Black,Segoe UI,sans-serif" font-weight="900" font-size="28" letter-spacing="4">365</text>
+</svg>

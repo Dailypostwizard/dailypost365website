@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /data/prompts_manifest.json
 
 Sitemap: https://dailypost365.com/sitemap.xml
+Sitemap: https://dailypost365.com/video-sitemap.xml

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Strategy App (Google Play) &amp; Future Apps Roadmap | DailyPost365</title>
+    <meta name="description" content="Upcoming independent Android apps by Sumesh Mullath: Cricket Strategy &amp; Field-Setting App for bowlers, Cricket Gaming App, and multi-program roadmap.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://dailypost365.com/apps">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <meta property="og:site_name" content="DailyPost365">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cricket Strategy App (Google Play) &amp; Future Apps Roadmap | DailyPost365">
+    <meta property="og:description" content="Upcoming independent Android apps by Sumesh Mullath: Cricket Strategy &amp; Field-Setting App for bowlers, Cricket Gaming App, and multi-program roadmap.">
+    <meta property="og:url" content="https://dailypost365.com/apps">
+    <meta property="og:image" content="https://dailypost365.com/assets/webp/cricket.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cricket Strategy App (Google Play) &amp; Future Apps Roadmap | DailyPost365">
+    <meta name="twitter:description" content="Upcoming independent Android apps by Sumesh Mullath: Cricket Strategy &amp; Field-Setting App for bowlers, Cricket Gaming App, and multi-program roadmap.">
+    <meta name="twitter:image" content="https://dailypost365.com/assets/webp/cricket.webp">
+    <meta name="theme-color" content="#010409">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsMediaOrganization", "@id": "https://dailypost365.com/#organization", "name": "DailyPost365", "alternateName": "DP365", "url": "https://dailypost365.com/", "logo": {"@type": "ImageObject", "url": "https://dailypost365.com/assets/favicon.svg"}, "founder": {"@id": "https://dailypost365.com/#founder"}, "sameAs": ["https://www.youtube.com/@dailypost365cricketfootball", "https://www.youtube.com/@oilandgasDailyPost365", "https://www.youtube.com/@dailyposteducationalnews", "https://www.youtube.com/@DailyPost365Studios", "https://www.tiktok.com/@dailypost0365", "https://www.instagram.com/dailypost365cricketfootball/reels/", "https://www.linkedin.com/in/sumesh-mullath-prince2%C2%AE-9b163644/"]}, {"@type": "Person", "@id": "https://dailypost365.com/#founder", "name": "Sumesh Mullath", "jobTitle": "Founder", "url": "https://dailypost365.com/about", "sameAs": ["https://www.linkedin.com/in/sumesh-mullath-prince2%C2%AE-9b163644/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dailypost365.com/"}, {"@type": "ListItem", "position": 2, "name": "Apps & Roadmap", "item": "https://dailypost365.com/apps"}]}, {"@type": "SoftwareApplication", "name": "DailyPost365 Cricket Strategy & Field-Setting App", "operatingSystem": "Android", "applicationCategory": "SportsApplication", "author": {"@id": "https://dailypost365.com/#founder"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/dp365.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+
+    <!-- TOP LIVE CRICKET TICKER -->
+    <div class="ct-bar" id="ct-bar" role="region" aria-label="Cricket Scoreboard Ticker">
+        <div class="ct-label"><span class="ct-status-dot"></span><span>CRICKET</span></div>
+        <div class="ct-track"><div id="ct-belt"><span class="ct-entry"><span class="ct-tag">CRICKET</span><span class="ct-sep">&rsaquo;</span><span class="ct-teams">DailyPost365 Official Cricket Hub &mdash; 100% Approved Free-Tier API Ready</span></span></div></div>
+        <button type="button" class="ct-pause-btn" id="ct-pause-btn" onclick="toggleTickerPause()" aria-label="Pause or resume ticker"><i class="fas fa-pause"></i></button>
+    </div>
+
+    <!-- LIVE CRYPTO STRIP (USD / AED TOGGLE) -->
+    <div class="crypto-ribbon" aria-label="Live Cryptocurrency Market Strip">
+        <div class="crypto-ribbon-inner">
+            <div class="crypto-coins-row"><div class="coin-chip"><span class="coin-sym">BTC</span><span class="coin-val" id="val-btc">$47,925.58</span><span class="chg-pill chg-dn" id="chg-btc">-1.42%</span></div><div class="coin-chip"><span class="coin-sym">ETH</span><span class="coin-val" id="val-eth">$1,533.35</span><span class="chg-pill chg-dn" id="chg-eth">-1.25%</span></div><div class="coin-chip"><span class="coin-sym">SOL</span><span class="coin-val" id="val-sol">$58.88</span><span class="chg-pill chg-dn" id="chg-sol">-0.76%</span></div><div class="coin-chip"><span class="coin-sym">SUI</span><span class="coin-val" id="val-sui">$0.54</span><span class="chg-pill chg-dn" id="chg-sui">-0.64%</span></div><div class="coin-chip"><span class="coin-sym">BNB</span><span class="coin-val" id="val-bnb">$457.10</span><span class="chg-pill chg-dn" id="chg-bnb">-0.57%</span></div></div>
+            <button type="button" id="curr-toggle-btn" class="curr-toggle" onclick="toggleCurrency()">USD &rarr; AED</button>
+        </div>
+    </div>
+
+    <!-- PRIMARY STICKY NAVBAR -->
+    <header class="site-nav">
+        <div class="site-nav-inner">
+            <a href="/" class="brand-link">
+                <div class="brand-icon">DP</div>
+                <div class="brand-text">
+                    <span class="brand-name">DAILYPOST365</span>
+                    <span class="brand-sub">Sports &bull; 3D Energy &bull; Apps</span>
+                </div>
+            </a>
+            <nav class="nav-links" aria-label="Primary Navigation"><a href="/" class="nav-link">Home</a><a href="/cricket" class="nav-link">Cricket</a><a href="/football" class="nav-link">Football</a><a href="/energy" class="nav-link">3D Oil & Gas</a><a href="/crypto" class="nav-link">Crypto</a><a href="/studios" class="nav-link">Studios</a><a href="/apps" class="nav-link active">Play Store Apps</a><a href="/about" class="nav-link">Founder</a><a href="/legal" class="nav-link">UAE Legal</a></nav>
+            <div class="nav-actions">
+                <button type="button" class="btn-ghost" onclick="openSearchModal()" aria-label="Search DailyPost365"><i class="fas fa-search" style="color:#39ff14;"></i> <span>Search</span></button>
+                <button type="button" class="btn-ghost" onclick="toggleZenithTheme()" aria-label="Toggle Cyber or Gold theme"><i class="fas fa-adjust"></i> <span id="theme-switch-label">Cyber</span></button>
+                <button type="button" class="btn-ghost mobile-menu-toggle" onclick="toggleMobileDrawer()" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE NAVIGATION DRAWER -->
+    <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.1);">
+            <span class="font-display" style="font-weight:900;font-size:1rem;">DAILYPOST365</span>
+            <button type="button" class="btn-ghost" onclick="toggleMobileDrawer()"><i class="fas fa-times"></i> Close</button>
+        </div>
+        <a href="/" onclick="toggleMobileDrawer()" class="nav-link" style="font-size:0.95rem;padding:10px 12px;">Home</a><a href="/cricket" onclick="toggleMobileDrawer()" class="nav-link" style="font-size:0.95rem;padding:10px 12px;">Cricket</a><a href="/football" onclick="toggleMobileDrawer()" class="nav-link" style="font-size:0.95rem;padding:10px 12px;">Football</a><a href="/energy" onclick="toggleMobileDrawer()" class="nav-link" style="font-size:0.95rem;padding:10px 12px;">3D Oil & Gas</a><a href="/crypto" onclick="toggleMobileDrawer()" class="nav-link" style="font-size:0.95rem;padding:10px 12px;">Crypto</a><a href="/studios" onclick="toggleMobileDrawer()" class="nav-link" style="font-size:0.95rem;padding:10px 12px;">Studios</a><a href="/apps" onclick="toggleMobileDrawer()" class="nav-link active" style="font-size:0.95rem;padding:10px 12px;">Play Store Apps</a><a href="/about" onclick="toggleMobileDrawer()" class="nav-link" style="font-size:0.95rem;padding:10px 12px;">Founder</a><a href="/legal" onclick="toggleMobileDrawer()" class="nav-link" style="font-size:0.95rem;padding:10px 12px;">UAE Legal</a>
+    </div>
+
+    <!-- ON-SITE SEARCH MODAL (Ctrl+K) -->
+    <div id="search-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Search DailyPost365">
+        <div class="modal-panel">
+            <div style="display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.08);">
+                <i class="fas fa-search" style="color:#39ff14;"></i>
+                <input id="dp-search-input" type="search" placeholder="Search Cricket, Football, 3D Plant, FPSO, FLNG, Crypto, Studios, Cricket Strategy App..." autocomplete="off" style="flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:0.94rem;">
+                <button type="button" class="btn-ghost" onclick="closeSearchModal()" style="padding:4px 10px;">ESC</button>
+            </div>
+            <div id="dp-search-results"></div>
+        </div>
+    </div>
+
+    <!-- ON-DEMAND FULL UAE LEGAL DISCLAIMER MODAL -->
+    <div id="legal-disclaimer-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+        <div class="modal-panel" style="padding:26px;border-color:rgba(255,215,0,0.5);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <h2 id="legal-modal-title" style="color:#facc15;font-size:1.15rem;margin:0;"><i class="fas fa-balance-scale"></i> UAE Legal Disclaimer &amp; Policies</h2>
+                <button type="button" class="btn-ghost" onclick="closeLegalDisclaimer()" aria-label="Close">&times;</button>
+            </div>
+            <div style="color:#cbd5e1;font-size:0.86rem;line-height:1.65;display:flex;flex-direction:column;gap:10px;">
+                <p style="margin:0;"><strong>1. Independent Educational Portal (UAE Media Law No. 55 of 2023):</strong> Founded solo by <strong>Sumesh Mullath</strong> for independent educational, informational, and creative studio utility—not a licensed commercial UAE broadcaster.</p>
+                <p style="margin:0;"><strong>2. Virtual Asset Risk Warning (Dubai VARA &amp; UAE SCA Aligned):</strong> Crypto prices, charts, and educational videos are strictly objective education only—never financial/investment/trading advice or promotion. Virtual assets are highly volatile and may lose all value.</p>
+                <p style="margin:0;"><strong>3. Copyright &amp; Official API Attributions (UAE Copyright Law No. 38 of 2021):</strong> 100% original copyright-free 3D visuals, graphics &amp; studio videos. External data is strictly sourced from official approved free APIs (<strong>CricketData.org</strong>, <strong>Football-Data.org</strong>, <strong>CoinGecko</strong>, <strong>Binance Public API</strong>, <strong>TradingView</strong>, official <strong>YouTube</strong> embeds). Zero scraped feeds or broadcast clips.</p>
+                <p style="margin:0;"><strong>4. Data Privacy (UAE PDPL No. 45 of 2021):</strong> Zero personal data harvesting or tracking cookies; uses privacy-enhanced <code>youtube-nocookie.com</code>.</p>
+                <p style="margin:0;"><strong>5. Anti-Misinformation &amp; Independence (UAE Cybercrimes Law No. 34 of 2021):</strong> Unaffiliated with ICC, BCCI, IPL, FIFA, UEFA, or any sports league. 3D Oil &amp; Gas models are conceptual educational models (not ASME/ASTM/API certified engineering design).</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap;gap:10px;">
+                <a href="/legal" class="btn-ghost" style="color:#facc15;border-color:rgba(250,204,21,0.45);">Open Full Legal &amp; Privacy Page &rarr;</a>
+                <button type="button" class="btn-primary" onclick="closeLegalDisclaimer()">Understood</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="page-shell" id="main-content">
+        
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Play Store Apps &amp; Roadmap</span></nav>
+    <section class="section-head">
+        <div>
+            <span class="eyebrow"><i class="fab fa-google-play"></i> INDEPENDENT MOBILE APP LAB</span>
+            <h1 class="section-title">Google Play Apps &amp; Future Programs</h1>
+            <p class="section-sub">DailyPost365 is launching a suite of independent Android apps built by Founder <strong>Sumesh Mullath</strong>—starting with our flagship tactical Cricket Strategy App for bowlers and captains.</p>
+        </div>
+    </section>
+    <div class="grid-2" style="margin-bottom:28px;">
+        <div class="card" style="border:2px solid rgba(57,255,20,0.55);">
+            <span class="eyebrow">FLAGSHIP GOOGLE PLAY LAUNCH</span>
+            <h2 style="margin:0 0 10px 0;">Cricket Strategy &amp; Field-Setting App</h2>
+            <p style="font-size:0.9rem;color:#cbd5e1;margin:0 0 14px 0;">Purpose-built for <strong>bowlers, captains, and coaches</strong> to plan exact field placements, powerplay &amp; death-over presets, line-and-length matchups, and bowling tactics directly on Android.</p>
+            <ul style="font-size:0.84rem;color:#cbd5e1;padding-left:18px;margin:0 0 18px 0;line-height:1.7;">
+                <li>Interactive cricket ground field-setting canvas with customizable fielder positions</li>
+                <li>Attacking, ring, spin, pace &amp; death-over tactical presets</li>
+                <li>Official Google Play Store download link activates right here on launch day</li>
+            </ul>
+            <div class="playstore-btn coming-play"><i class="fab fa-google-play" style="color:#39ff14;"></i><span>Google Play Store &bull; Launching Soon</span></div>
+        </div>
+        <div class="card" style="border:1px solid rgba(56,189,248,0.45);">
+            <span class="eyebrow" style="color:#38bdf8;">IN DEVELOPMENT &bull; MOBILE GAMING</span>
+            <h2 style="margin:0 0 10px 0;">DailyPost365 Cricket Gaming App</h2>
+            <p style="font-size:0.9rem;color:#cbd5e1;margin:0 0 14px 0;">An engaging, fast-paced interactive cricket game built for mobile fans—blending tactical shot/bowling decisions with accessible arcade sessions.</p>
+            <ul style="font-size:0.84rem;color:#cbd5e1;padding-left:18px;margin:0 0 18px 0;line-height:1.7;">
+                <li>Tactical crunch-over match scenarios inspired by international &amp; T20 cricket</li>
+                <li>Optimized for smooth performance across mid-range and flagship Android phones</li>
+                <li>Direct Play Store download button activates automatically upon release</li>
+            </ul>
+            <div class="playstore-btn coming-play"><i class="fab fa-google-play" style="color:#38bdf8;"></i><span>Google Play Store &bull; Launching Soon</span></div>
+        </div>
+    </div>
+    <h2 class="section-title" style="font-size:1.35rem;margin-bottom:16px;">Upcoming Multi-Program Pipeline</h2>
+    <div class="grid-4">
+        <div class="card"><span class="eyebrow">PROGRAM 01</span><h3 style="margin:0 0 6px 0;font-size:1rem;">DailyPost365 Companion App</h3><p style="font-size:0.82rem;color:#94a3b8;margin:0;">Unified Android hub for verified scoreboards, sports news &amp; educational playlists.</p></div>
+        <div class="card"><span class="eyebrow" style="color:#f59e0b;">PROGRAM 02</span><h3 style="margin:0 0 6px 0;font-size:1rem;">Offshore Engineering Guide</h3><p style="font-size:0.82rem;color:#94a3b8;margin:0;">Interactive pocket reference, diagrams &amp; technical quizzes for FPSO/FLNG learners.</p></div>
+        <div class="card"><span class="eyebrow" style="color:#38bdf8;">PROGRAM 03</span><h3 style="margin:0 0 6px 0;font-size:1rem;">Bowler Analytics Tracker</h3><p style="font-size:0.82rem;color:#94a3b8;margin:0;">Spell &amp; economy tracker helping club bowlers map line, length &amp; wicket zones.</p></div>
+        <div class="card"><span class="eyebrow" style="color:#c084fc;">PROGRAM 04</span><h3 style="margin:0 0 6px 0;font-size:1rem;">Crypto Literacy Toolkit</h3><p style="font-size:0.82rem;color:#94a3b8;margin:0;">Educational terminology &amp; market risk fundamentals (strictly non-advisory).</p></div>
+    </div>
+    
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/cricket">Cricket</a>
+                <a href="/football">Football</a>
+                <a href="/energy">3D Oil &amp; Gas Plant</a>
+                <a href="/crypto">Crypto Education</a>
+                <a href="/studios">Studios</a>
+                <a href="/apps">Play Store Apps</a>
+                <a href="/about">Founder: Sumesh Mullath</a>
+                <a href="/legal">UAE Legal &amp; Privacy</a>
+            </div>
+            <div class="footer-socials">
+                <a href="https://www.youtube.com/@dailypost365cricketfootball" target="_blank" rel="noopener noreferrer" aria-label="Sports YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.youtube.com/@oilandgasDailyPost365" target="_blank" rel="noopener noreferrer" aria-label="Oil and Gas YouTube"><i class="fas fa-industry"></i></a>
+                <a href="https://www.youtube.com/@dailyposteducationalnews" target="_blank" rel="noopener noreferrer" aria-label="Crypto Education YouTube"><i class="fas fa-chart-line"></i></a>
+                <a href="https://www.youtube.com/@DailyPost365Studios" target="_blank" rel="noopener noreferrer" aria-label="DailyPost365 Studios YouTube"><i class="fas fa-film"></i></a>
+                <a href="https://www.tiktok.com/@dailypost0365" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="https://www.instagram.com/dailypost365cricketfootball/reels/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/sumesh-mullath-prince2%C2%AE-9b163644/" target="_blank" rel="noopener noreferrer" aria-label="Founder Sumesh Mullath LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <div class="legal-shield">
+                &copy; 2026 <strong>DailyPost365</strong> &mdash; Founded &amp; Built Independently by <strong>Sumesh Mullath</strong>. 100% original copyright-free visuals &amp; official free-tier APIs (CricketData.org, Football-Data.org, CoinGecko, TradingView).
+                Strictly educational &amp; informational utility aligned with UAE Media Law (55/2023), UAE Copyright Law (38/2021), UAE PDPL (45/2021), UAE Cybercrimes Law (34/2021) &amp; VARA/SCA non-advisory guidelines.
+                <div style="margin-top:12px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+                    <button type="button" class="btn-ghost" onclick="openLegalDisclaimer()" style="color:#facc15;border-color:rgba(250,204,21,0.45);">Quick Legal Notice</button>
+                    <a href="/legal" class="btn-ghost">Full Disclaimers &amp; Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://aistudio.instagram.com/ai/1203426195244577/" target="_blank" rel="noopener noreferrer" id="meta-ai-fab" aria-label="Chat with DP365 AI">
+        <i class="fas fa-robot"></i><span>DP365 AI</span>
+    </a>
+
+    <script>window.__DP365_CRYPTO_SEED__ = {"btc": {"symbol": "BTC", "name": "Bitcoin", "usd": 47925.58, "change_24h": -1.423, "aed": 176006.69, "usd_fmt": "$47,925.58", "chg_fmt": "-1.42%", "chg_cls": "chg-dn"}, "eth": {"symbol": "ETH", "name": "Ethereum", "usd": 1533.35, "change_24h": -1.246, "aed": 5631.23, "usd_fmt": "$1,533.35", "chg_fmt": "-1.25%", "chg_cls": "chg-dn"}, "sol": {"symbol": "SOL", "name": "Solana", "usd": 58.88, "change_24h": -0.758, "aed": 216.24, "usd_fmt": "$58.88", "chg_fmt": "-0.76%", "chg_cls": "chg-dn"}, "sui": {"symbol": "SUI", "name": "Sui", "usd": 0.5437, "change_24h": -0.64, "aed": 2.0, "usd_fmt": "$0.54", "chg_fmt": "-0.64%", "chg_cls": "chg-dn"}, "bnb": {"symbol": "BNB", "name": "BNB", "usd": 457.1, "change_24h": -0.566, "aed": 1678.7, "usd_fmt": "$457.10", "chg_fmt": "-0.57%", "chg_cls": "chg-dn"}};</script>
+    
+    
+    <script src="/assets/dp365.js" defer></script>
+</body>
+</html>
