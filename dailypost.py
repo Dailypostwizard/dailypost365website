@@ -72,7 +72,7 @@ SITE_URL = "https://dailypost365.com"
 X_PROFILE_URL = "https://x.com/DailyPostW92945"
 X_HANDLE = "@DailyPostW92945"
 X_ACCOUNT_NAME = "DailyPost365Telemetry"
-ENGINE_VERSION = "V112.1-MULTIPAGE-X-TELEMETRY-UAE"
+ENGINE_VERSION = "V113.0-3D-MULTI-MODEL-DAY-NIGHT"
 BUILD_UTC = datetime.now(timezone.utc)
 BUILD_ISO = BUILD_UTC.strftime("%Y-%m-%dT%H:%M:%SZ")
 BUILD_HUMAN_UTC = BUILD_UTC.strftime("%d %b %Y, %H:%M UTC")
@@ -619,25 +619,102 @@ def render_oil_gas_plant_widget():
     <div class="plant-3d-shell" id="plant-3d-container">
         <canvas id="oil-gas-plant-canvas" style="position:absolute;inset:0;width:100%;height:100%;cursor:grab;"></canvas>
         <div class="plant-hud-top">
-            <div class="plant-hud-controls" role="group" aria-label="3D Oil and Gas Plant Camera Presets">
-                <button type="button" class="plant-preset-btn active" onclick="setPlantView('overview', this)">1. Full Plant</button>
-                <button type="button" class="plant-preset-btn" onclick="setPlantView('towers', this)">2. Distillation &amp; Flare</button>
-                <button type="button" class="plant-preset-btn" onclick="setPlantView('lng', this)">3. Cryogenic LNG Tanks</button>
-                <button type="button" class="plant-preset-btn" onclick="setPlantView('manifold', this)">4. Separators &amp; Pipe Rack</button>
-                <button type="button" class="plant-preset-btn" onclick="setPlantView('helideck', this)">5. Control &amp; Helideck</button>
+            <div class="plant-hud-controls" role="group" aria-label="5 Distinct 3D Oil and Gas Engineering Models">
+                <button type="button" class="plant-preset-btn amber-active active" onclick="setPlantView('full_plant', this)">1. Full Offshore Plant</button>
+                <button type="button" class="plant-preset-btn amber-active" onclick="setPlantView('distillation', this)">2. Distillation &amp; Flare</button>
+                <button type="button" class="plant-preset-btn amber-active" onclick="setPlantView('lng', this)">3. Cryogenic LNG &amp; Cold Box</button>
+                <button type="button" class="plant-preset-btn amber-active" onclick="setPlantView('separator', this)">4. Cutaway 3-Phase Separator</button>
+                <button type="button" class="plant-preset-btn amber-active" onclick="setPlantView('control', this)">5. Control, Crane &amp; Helideck</button>
             </div>
-            <button type="button" id="plant-spin-btn" class="plant-preset-btn active" onclick="togglePlantSpin()"><i class="fas fa-sync-alt"></i> Auto-Orbit</button>
+            <div style="display:flex;gap:6px;pointer-events:auto;">
+                <button type="button" class="plant-preset-btn" onclick="cyclePlantSky(this)" title="Switch Night, Day or Sunset lighting"><i class="fas fa-moon"></i> Night</button>
+                <button type="button" id="plant-spin-btn" class="plant-preset-btn active" onclick="togglePlantSpin()"><i class="fas fa-sync-alt"></i> Orbit</button>
+            </div>
         </div>
         <div class="plant-hud-bottom">
             <div class="plant-info-box">
-                <div id="plant-unit-title" style="color:#f59e0b;font-family:var(--font-display);font-weight:900;font-size:0.9rem;text-transform:uppercase;">Full Offshore FPSO / FLNG Process Deck</div>
-                <div id="plant-unit-desc" style="color:#cbd5e1;font-size:0.78rem;line-height:1.45;margin-top:4px;">Conceptual 3D plant showing 3-phase separators, fractionation towers, overhead color-coded piping (Amber = Crude Oil, Cyan = Gas/LNG, Green = Utility/Cooling), cryogenic LNG spheres, flare stack, control module, and helideck. Drag to orbit 360&deg;.</div>
+                <div id="plant-unit-title" style="color:#f59e0b;font-family:var(--font-display);font-weight:900;font-size:0.9rem;text-transform:uppercase;">1. Full Offshore FPSO / FLNG Facility</div>
+                <div id="plant-unit-desc" style="color:#cbd5e1;font-size:0.78rem;line-height:1.45;margin-top:4px;">Select any of the 5 distinct 3D engineering models above. Drag to orbit 360&deg;, scroll to zoom, or toggle Night / Day / Sunset lighting.</div>
             </div>
-            <div style="background:rgba(2,6,14,0.86);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:7px 12px;font-size:0.68rem;color:#cbd5e1;display:flex;gap:10px;flex-wrap:wrap;">
+            <div style="background:rgba(2,6,14,0.86);border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:7px 12px;font-size:0.68rem;color:#cbd5e1;display:flex;gap:10px;flex-wrap:wrap;">
                 <span><span style="color:#f59e0b;">&#x25CF;</span> Crude Oil</span>
-                <span><span style="color:#00d2ff;">&#x25CF;</span> Gas / LNG</span>
-                <span><span style="color:#39ff14;">&#x25CF;</span> Utility / Cooling</span>
+                <span><span style="color:#38bdf8;">&#x25CF;</span> Gas / LNG</span>
+                <span><span style="color:#22c55e;">&#x25CF;</span> Utility / Water</span>
             </div>
+        </div>
+    </div>
+    """
+
+
+def render_cricket_3d_widget():
+    return """
+    <div class="plant-3d-shell turf-stage" id="cricket-3d-container">
+        <canvas id="cricket-3d-canvas" style="position:absolute;inset:0;width:100%;height:100%;cursor:grab;"></canvas>
+        <div class="plant-hud-top">
+            <div class="plant-hud-controls" role="group" aria-label="Cricket Bowler Field-Setting Presets">
+                <button type="button" class="plant-preset-btn active" onclick="setCricketField('powerplay', this)">1. Powerplay Pace</button>
+                <button type="button" class="plant-preset-btn" onclick="setCricketField('middle_spin', this)">2. Middle Overs Spin</button>
+                <button type="button" class="plant-preset-btn" onclick="setCricketField('death_yorker', this)">3. Death Overs Shield</button>
+                <button type="button" class="plant-preset-btn" onclick="setCricketField('test_offside', this)">4. Test Off-Side Trap</button>
+            </div>
+            <button type="button" class="plant-preset-btn" onclick="toggleCricketSky(this)"><i class="fas fa-moon"></i> Floodlights</button>
+        </div>
+        <div class="plant-hud-bottom">
+            <div class="plant-info-box">
+                <div id="cr3d-title" style="color:#34d399;font-family:var(--font-display);font-weight:900;font-size:0.9rem;text-transform:uppercase;">Powerplay Pace Attack (2 Fielders Outside 30-Yard Circle)</div>
+                <div id="cr3d-desc" style="color:#cbd5e1;font-size:0.78rem;line-height:1.45;margin-top:4px;">Interactive 3D lush-turf cricket stadium previewing bowler field settings from our upcoming Google Play <strong>Cricket Strategy App</strong>. Drag to rotate 360&deg;.</div>
+            </div>
+            <a href="/apps" class="btn-primary" style="pointer-events:auto;padding:8px 14px;font-size:0.72rem;"><i class="fab fa-google-play"></i> Cricket Strategy App &rarr;</a>
+        </div>
+    </div>
+    """
+
+
+def render_football_3d_widget():
+    return """
+    <div class="plant-3d-shell turf-stage" id="football-3d-container">
+        <canvas id="football-3d-canvas" style="position:absolute;inset:0;width:100%;height:100%;cursor:grab;"></canvas>
+        <div class="plant-hud-top">
+            <div class="plant-hud-controls" role="group" aria-label="Football Tactical Formation Presets">
+                <button type="button" class="plant-preset-btn active" onclick="setFootballFormation('433', this)">4-3-3 High Press</button>
+                <button type="button" class="plant-preset-btn" onclick="setFootballFormation('4231', this)">4-2-3-1 Control</button>
+                <button type="button" class="plant-preset-btn" onclick="setFootballFormation('352', this)">3-5-2 Wing-Backs</button>
+                <button type="button" class="plant-preset-btn" onclick="setFootballFormation('442', this)">4-4-2 Counter</button>
+            </div>
+            <button type="button" class="plant-preset-btn" onclick="toggleFootballSky(this)"><i class="fas fa-moon"></i> Floodlights</button>
+        </div>
+        <div class="plant-hud-bottom">
+            <div class="plant-info-box">
+                <div id="fb3d-title" style="color:#34d399;font-family:var(--font-display);font-weight:900;font-size:0.9rem;text-transform:uppercase;">4-3-3 High Press (Attacking Width)</div>
+                <div id="fb3d-desc" style="color:#cbd5e1;font-size:0.78rem;line-height:1.45;margin-top:4px;">Interactive 3D striped European stadium showing live 11-vs-11 tactical shifts. Click formations above or drag to orbit 360&deg;.</div>
+            </div>
+            <div style="background:rgba(2,6,14,0.86);border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:7px 12px;font-size:0.68rem;color:#cbd5e1;display:flex;gap:10px;">
+                <span><span style="color:#39ff14;">&#x25CF;</span> Home XI</span>
+                <span><span style="color:#38bdf8;">&#x25CF;</span> Away XI</span>
+            </div>
+        </div>
+    </div>
+    """
+
+
+def render_home_3d_switcher():
+    return """
+    <div class="plant-3d-shell" id="home-3d-container">
+        <canvas id="home-3d-canvas" style="position:absolute;inset:0;width:100%;height:100%;cursor:grab;"></canvas>
+        <div class="plant-hud-top">
+            <div class="plant-hud-controls" role="group" aria-label="Homepage Interactive 3D Lab Switcher">
+                <button type="button" class="plant-preset-btn amber-active active" onclick="switchHome3D('oil', this)">1. 3D Oil &amp; Gas Plant</button>
+                <button type="button" class="plant-preset-btn" onclick="switchHome3D('cricket', this)">2. 3D Cricket Strategy</button>
+                <button type="button" class="plant-preset-btn" onclick="switchHome3D('football', this)">3. 3D Football Tactics</button>
+            </div>
+            <button type="button" class="plant-preset-btn" onclick="toggleHomeSky(this)"><i class="fas fa-moon"></i> Night</button>
+        </div>
+        <div class="plant-hud-bottom">
+            <div class="plant-info-box">
+                <div id="hm3d-title" style="color:#f59e0b;font-family:var(--font-display);font-weight:900;font-size:0.92rem;text-transform:uppercase;">3D Offshore FPSO / FLNG Facility</div>
+                <div id="hm3d-desc" style="color:#cbd5e1;font-size:0.78rem;line-height:1.45;margin-top:4px;">Switch between Oil &amp; Gas, Cricket, and Football 3D models right here—or open each full interactive lab. Drag to rotate 360&deg;.</div>
+            </div>
+            <a id="hm3d-link" href="/energy" class="btn-primary" style="pointer-events:auto;padding:8px 14px;font-size:0.72rem;">Open All 5 Oil &amp; Gas 3D Units &rarr;</a>
         </div>
     </div>
     """
@@ -675,7 +752,7 @@ def render_page(slug, route_path, title, description, og_image, body_html, json_
     )
     ld_json = json.dumps(json_ld_dict, ensure_ascii=True).replace("</", "<\\/")
     crypto_json = json.dumps(crypto_seed, ensure_ascii=True).replace("</", "<\\/")
-    three_tag = '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>' if include_three else ""
+    three_tag = '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>\n    <script src="/assets/dp365_3d.js" defer></script>' if include_three else ""
     tv_tag = '<script src="https://s3.tradingview.com/tv.js" defer></script>' if include_tv else ""
 
     return f"""<!DOCTYPE html>
@@ -740,7 +817,7 @@ def render_page(slug, route_path, title, description, og_image, body_html, json_
             <nav class="nav-links" aria-label="Primary Navigation">{nav_links_html}</nav>
             <div class="nav-actions">
                 <button type="button" class="btn-ghost" onclick="openSearchModal()" aria-label="Search DailyPost365"><i class="fas fa-search" style="color:#39ff14;"></i> <span>Search</span></button>
-                <button type="button" class="btn-ghost" onclick="toggleZenithTheme()" aria-label="Toggle Cyber or Gold theme"><i class="fas fa-adjust"></i> <span id="theme-switch-label">Cyber</span></button>
+                <button type="button" class="btn-ghost" onclick="toggleZenithTheme()" aria-label="Switch Night, Day or Gold theme"><i id="theme-switch-icon" class="fas fa-moon"></i> <span id="theme-switch-label">Night</span></button>
                 <button type="button" class="btn-ghost mobile-menu-toggle" onclick="toggleMobileDrawer()" aria-label="Open menu"><i class="fas fa-bars"></i></button>
             </div>
         </div>
@@ -987,10 +1064,14 @@ def generate_all_pages():
 
     <section class="section-block">
         <div class="section-head">
-            <div><span class="eyebrow" style="color:#f59e0b;"><i class="fas fa-cube"></i> INTERACTIVE 3D SHOWCASE</span><h2 class="section-title">Oil &amp; Gas Offshore Process Plant (Live 3D)</h2></div>
-            <a href="/energy" class="btn-ghost">Open Full 3D Engineering Hub &rarr;</a>
+            <div><span class="eyebrow" style="color:#f59e0b;"><i class="fas fa-cube"></i> INTERACTIVE 3D LAB SHOWCASE</span><h2 class="section-title">Explore 3D Oil &amp; Gas, Cricket &amp; Football Labs</h2></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a href="/energy" class="btn-ghost">Oil &amp; Gas 3D &rarr;</a>
+                <a href="/cricket" class="btn-ghost">Cricket 3D &rarr;</a>
+                <a href="/football" class="btn-ghost">Football 3D &rarr;</a>
+            </div>
         </div>
-        {render_oil_gas_plant_widget()}
+        {render_home_3d_switcher()}
     </section>
 
     <section class="section-block">
@@ -1035,6 +1116,13 @@ def generate_all_pages():
     </section>
     <section class="section-block">
         <div class="section-head">
+            <div><span class="eyebrow"><i class="fas fa-cube"></i> 3D TACTICAL FIELD-SETTING LAB</span><h2 class="section-title">Interactive 3D Cricket Stadium &amp; Bowler Presets</h2></div>
+            <a href="/apps" class="btn-ghost" style="color:#10b981;border-color:rgba(16,185,129,0.45);"><i class="fab fa-google-play"></i> Full App Launching Soon &rarr;</a>
+        </div>
+        {render_cricket_3d_widget()}
+    </section>
+    <section class="section-block">
+        <div class="section-head">
             <h2 class="section-title">Live &amp; Recent Cricket Scoreboard</h2>
             <span style="font-size:0.76rem;color:#94a3b8;">Last Verified: <time class="local-build-time" datetime="{BUILD_ISO}">{BUILD_HUMAN_UTC}</time></span>
         </div>
@@ -1073,6 +1161,13 @@ def generate_all_pages():
             <h1 class="hero-title">Football Scoreboard, Standings &amp; Stories</h1>
             <p class="hero-desc">100% approved coverage across UEFA Champions League, Premier League, La Liga, Serie A, Bundesliga &amp; Ligue 1—with automatic local kickoff times.</p>
         </div>
+    </section>
+    <section class="section-block">
+        <div class="section-head">
+            <div><span class="eyebrow" style="color:#22c55e;"><i class="fas fa-cube"></i> 3D TACTICAL PITCH LAB</span><h2 class="section-title">Interactive 3D Football Stadium &amp; Formations</h2></div>
+            <span style="font-size:0.76rem;color:#94a3b8;">Click Formations &bull; Drag to Rotate 360&deg;</span>
+        </div>
+        {render_football_3d_widget()}
     </section>
     <section class="section-block">
         <div class="section-head">
@@ -1275,8 +1370,8 @@ def generate_all_pages():
 
     pages_spec = [
         ("home", "/", "index.html", "DailyPost365 | Live Cricket & Football, 3D Oil & Gas Plant, Crypto Education & Apps", "Independent sports scoreboards, interactive 3D Oil & Gas FPSO/FLNG plant, Crypto education, 8K AI Studios & upcoming Cricket Strategy App founded by Sumesh Mullath.", f"{SITE_URL}/assets/webp/cricket.webp", home_body, {"@context": "https://schema.org", "@graph": [org_node, founder_node, {"@type": "WebSite", "@id": f"{SITE_URL}/#website", "name": "DailyPost365", "url": f"{SITE_URL}/", "publisher": {"@id": f"{SITE_URL}/#organization"}, "potentialAction": {"@type": "SearchAction", "target": f"{SITE_URL}/?q={{search_term_string}}", "query-input": "required name=search_term_string"}}]}, True, False),
-        ("cricket", "/cricket", "cricket/index.html", "Cricket Scoreboard, ICC Rankings & Highlights | DailyPost365", "Verified live cricket scores via official CricketData.org API, ICC Test/ODI/T20I rankings, and original cricket analysis Shorts.", f"{SITE_URL}/assets/webp/cricket.webp", cricket_body, {"@context": "https://schema.org", "@graph": [org_node, breadcrumb_ld("Cricket", "/cricket"), video_list_ld(videos["cricket"], "Cricket")]}, False, False),
-        ("football", "/football", "football/index.html", "Football Scoreboard, UCL & Premier League Tables | DailyPost365", "Official Football-Data.org live scores, fixtures in local timezone, and Top-10 standings for UCL, Premier League, La Liga, Serie A, Bundesliga & Ligue 1.", f"{SITE_URL}/assets/webp/football.webp", football_body, {"@context": "https://schema.org", "@graph": [org_node, breadcrumb_ld("Football", "/football"), video_list_ld(videos["football"], "Football")]}, False, False),
+        ("cricket", "/cricket", "cricket/index.html", "Cricket Scoreboard, 3D Field Strategy & Highlights | DailyPost365", "Verified live cricket scores via official CricketData.org API, interactive 3D stadium bowler field-setting visualizer, ICC rankings & Shorts.", f"{SITE_URL}/assets/webp/cricket.webp", cricket_body, {"@context": "https://schema.org", "@graph": [org_node, breadcrumb_ld("Cricket", "/cricket"), video_list_ld(videos["cricket"], "Cricket")]}, True, False),
+        ("football", "/football", "football/index.html", "Football Scoreboard, 3D Tactical Pitch & League Tables | DailyPost365", "Official Football-Data.org live scores, interactive 3D tactical formation pitch (4-3-3, 4-2-3-1, 3-5-2), and Top-10 standings for Europe's top 6 leagues.", f"{SITE_URL}/assets/webp/football.webp", football_body, {"@context": "https://schema.org", "@graph": [org_node, breadcrumb_ld("Football", "/football"), video_list_ld(videos["football"], "Football")]}, True, False),
         ("energy", "/energy", "energy/index.html", "Interactive 3D Oil & Gas Process Plant, FPSO & FLNG Courses | DailyPost365", "Explore a live interactive 3D offshore FPSO/FLNG process plant and complete Part 1-6 FPSO & Part 1-4 FLNG engineering video courses.", f"{SITE_URL}/assets/webp/oil_gas.webp", energy_body, {"@context": "https://schema.org", "@graph": [org_node, breadcrumb_ld("3D Oil & Gas", "/energy"), video_list_ld(videos["fpso"] + videos["flng"], "Oil & Gas Engineering")]}, True, False),
         ("crypto", "/crypto", "crypto/index.html", "Crypto Education Terminal & Live USD/AED Market Pulse | DailyPost365", "Live BTC/USDT TradingView chart, USD/AED crypto tracker, UAE VARA/SCA risk notice, and 10 educational technical breakdown Shorts.", f"{SITE_URL}/assets/webp/btc.webp", crypto_body, {"@context": "https://schema.org", "@graph": [org_node, breadcrumb_ld("Crypto Education", "/crypto"), video_list_ld(videos["crypto"], "Crypto Education")]}, False, True),
         ("studios", "/studios", "studios/index.html", "DailyPost365 Studios — 8K AI Cinema & Original Music Albums", "Watch 100% copyright-free 8K AI cinematic survival epics, Sasha Vane official music visualizers, and dramatic vertical Shorts.", f"{SITE_URL}/assets/webp/btc.webp", studios_body, {"@context": "https://schema.org", "@graph": [org_node, breadcrumb_ld("Studios", "/studios"), video_list_ld(videos["studios"], "DailyPost365 Studios")]}, False, False),
@@ -1442,7 +1537,7 @@ if __name__ == "__main__":
 
             if not skip_ci_deploy:
                 all_to_sync = dict(generated_files)
-                for static_rel in ["assets/dp365.css", "assets/dp365.js", "assets/favicon.svg", "manifest.json", "vercel.json", ".vercelignore", "robots.txt", "data/x_feed.json", "data/featured_videos.json"]:
+                for static_rel in ["assets/dp365.css", "assets/dp365.js", "assets/dp365_3d.js", "assets/favicon.svg", "manifest.json", "vercel.json", ".vercelignore", "robots.txt", "data/x_feed.json", "data/featured_videos.json"]:
                     fp = os.path.join(base_dir, *static_rel.split("/"))
                     if os.path.exists(fp):
                         with open(fp, "r", encoding="utf-8") as sf:
@@ -1450,7 +1545,7 @@ if __name__ == "__main__":
                 push_atomic_commit(
                     repo,
                     all_to_sync,
-                    "V112.0 World-Class 9-Page Architecture: Zero Tailwind CDN, Official Free APIs, UAE Legal Hub, 3D Oil & Gas Plant & Play Store Roadmap",
+                    "V113.0: 5 Distinct 3D Oil & Gas Models + 3D Cricket Field-Setting + 3D Football Formations + Day/Night/Gold Themes",
                 )
         except Exception as e:
             print(f"[WARN] Remote GitHub sync skipped/failed: {type(e).__name__}: {getattr(e, 'status', '')}")
